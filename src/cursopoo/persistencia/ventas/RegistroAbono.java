@@ -1,3 +1,4 @@
+//Clase hecha por jairo
 package cursopoo.persistencia.ventas;
 
 /*
@@ -35,5 +36,5 @@ package cursopoo.persistencia.ventas;
  * =====================================================================
  */
 public class RegistroAbono {
-
+    
 }

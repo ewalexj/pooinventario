@@ -134,7 +134,7 @@ public class ConexionBD {
 
             }
         } catch (SQLException e) {
-            // TODO: handle exception
+            throw new RuntimeException("Error al crear las tablas", e);
         }
     }
 
