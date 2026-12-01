@@ -1,5 +1,5 @@
 package cursopoo.modelo.productos;
-
+import java.util.ArrayList;
 /*
  * =====================================================================
  * Inventario  (capa: MODELO)
@@ -41,5 +41,45 @@ package cursopoo.modelo.productos;
  * =====================================================================
  */
 public class Inventario {
+    private ArrayList<Producto> productos;
 
+
+    public Inventario(){
+        productos = new ArrayList<>();
+    }
+
+    public Producto buscarPorId(int idProducto){
+        for(Producto p : productos){
+            if(p.getIdProducto() == idProducto)
+                return p;
+        }
+        return null;
+    }
+
+    public ArrayList<Producto> buscarPorNombre(String nombre){
+        ArrayList<Producto> resultado = new ArrayList<Producto>();
+
+        if (nombre == null)
+            throw new IllegalArgumentException("No se pueden buscar nombres vacios o null");
+
+        for(Producto p : productos){
+            if(p.getNombre().toLowerCase().contains(nombre.toLowerCase()))
+                resultado.add(p);
+        }
+        return resultado;
+        }
+
+
+    //Setters y getters
+    public ArrayList<Producto> getProductos() {
+        return productos;
+    }
+
+    public void setProductos(ArrayList<Producto> productos) {
+        if(productos == null)
+            throw new IllegalArgumentException("No se puede poner un inventario null (nulo)");
+        this.productos = productos;
+    }
+
+    
 }
