@@ -1,12 +1,17 @@
 package cursopoo.modelo.productos;
 
 /*
- * Hecho por Jairo
+ * =====================================================================
+ * UTM
+ * Autor: Jairo Alexander Gomez Ortiz
+ * Proyecto: Inventario
+ * Fecha: 30/11/2026
  *
  * RESPONSABILIDAD
  *   Representa un producto de la tienda tal como existe en la tabla
  *   "producto". Es un objeto de datos (POJO): guarda valores, no sabe
  *   nada de SQL ni de Swing.
+ * =====================================================================
  */
 public class Producto {
     private int idProducto;
@@ -17,7 +22,7 @@ public class Producto {
     private boolean activo = true;
 
     public Producto() {
-
+        
     }
 
     // Para un producto NUEVO (aún sin id). Siempre empieza activo.
@@ -39,22 +44,24 @@ public class Producto {
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return nombre;
     }
 
-    //Retorna la ganancia o perdida del producto
-    public double gananciaUnitaria(){
-        return precioC-precioV;
+    // Retorna la ganancia (o pérdida, si es negativa) de una unidad
+    public double getGananciaUnitaria() {
+        return precioV - precioC;
     }
 
-    //Getters y setters con validaciones y excepciones
+    // Getters y setters con validaciones y excepciones
 
     public int getIdProducto() {
         return idProducto;
     }
 
     public void setIdProducto(int idProducto) {
+        if (idProducto < 0)
+            throw new IllegalArgumentException("No se permiten ids negativos");
         this.idProducto = idProducto;
     }
 
@@ -105,5 +112,4 @@ public class Producto {
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
-
 }
