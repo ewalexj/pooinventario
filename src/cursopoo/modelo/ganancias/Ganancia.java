@@ -1,5 +1,7 @@
 package cursopoo.modelo.ganancias;
 
+import java.util.Date;
+
 /*
  * =====================================================================
  * Ganancia  (capa: MODELO)
@@ -33,5 +35,41 @@ package cursopoo.modelo.ganancias;
  * =====================================================================
  */
 public class Ganancia {
+    private int idGanancia;
+    private int idVenta;
+    private Date fecha;
+    private float ganancia;
+
+    public Ganancia(){}
+    public Ganancia(int idGanancia, int idVenta, Date fecha, float ganancia){
+        setIdGanancia(idGanancia);
+        setIdVenta(idVenta);
+        setFecha(fecha);
+        setGanancia(ganancia);
+    }
+    public void setIdGanancia (int idGanancia){
+        this.idGanancia = idGanancia;
+    }
+    public int getIdGanancia(){
+        return idGanancia;
+    }
+    public void setIdVenta(int idVenta){
+        this.idVenta= idVenta;
+    }
+    public int getIdVenta(){
+        return idVenta;
+    }
+    public void setFecha(Date fecha){
+        if (fecha == null)
+            throw new IllegalArgumentException("La fecha no puede estar en blanco");
+        this.fecha=fecha;
+    }
+    public Date getFecha(){
+        return fecha;
+    }
+   // public float getGanancia(){
+   //     return ((precioV- precioC)*detalles)
+   // }
+    
 
 }
